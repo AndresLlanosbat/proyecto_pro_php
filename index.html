@@ -1,0 +1,136 @@
+<!DOCTYPE html>  
+<html>
+<head>
+<title>CRUD PRO</title>
+<meta charset="UTF-8">
+
+<!-- 🔥 LINK DEL CSS -->
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<div class="card">
+<h2>Productos</h2>
+
+<input id="nombre" placeholder="Nombre">
+<input id="precio" placeholder="Precio">
+<input id="stock" placeholder="Stock">
+
+<br>
+
+<button onclick="crear()">Guardar (POST / PUT)</button>
+<button onclick="cargarProductos()">Cargar (GET)</button>
+
+<ul id="lista"></ul>
+</div>
+
+<script>
+
+const url = "http://localhost/proyecto_pro_php/api.php";
+
+// 🔥 VARIABLES PARA EDITAR
+let editando = false;
+let idEditar = null;
+
+// 🔥 LISTAR PRODUCTOS
+function cargar(){
+fetch(url)
+.then(r=>r.json())
+.then(data=>{
+let l=document.getElementById("lista");
+l.innerHTML="";
+
+data.forEach(p=>{
+l.innerHTML+=`
+<li>
+    <span>
+        <b>${p.id}</b> - ${p.nombre} - <b>$${p.precio}</b> (Stock: ${p.stock})
+    </span>
+    <div>
+        <button onclick="editar(${p.id}, '${p.nombre}', ${p.precio}, ${p.stock})">Editar</button>
+        <button class="eliminar" onclick="eliminar(${p.id})">Eliminar</button>
+    </div>
+</li>
+`;
+});
+});
+}
+
+// 🔥 CREAR O EDITAR
+function crear(){
+
+if(editando){
+
+// 🔥 ACTUALIZAR (PUT)
+fetch(url,{
+method:"PUT",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+id: idEditar,
+nombre:document.getElementById("nombre").value,
+precio:document.getElementById("precio").value,
+stock:document.getElementById("stock").value
+})
+}).then(()=>{
+editando = false;
+idEditar = null;
+limpiar();
+cargar();
+});
+
+}else{
+
+// 🔥 CREAR (POST)
+fetch(url,{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+nombre:document.getElementById("nombre").value,
+precio:document.getElementById("precio").value,
+stock:document.getElementById("stock").value
+})
+}).then(()=>{
+limpiar();
+cargar();
+});
+
+}
+
+}
+
+// 🔥 FUNCIÓN EDITAR
+function editar(id, nombre, precio, stock){
+document.getElementById("nombre").value = nombre;
+document.getElementById("precio").value = precio;
+document.getElementById("stock").value = stock;
+
+editando = true;
+idEditar = id;
+}
+
+// 🔥 ELIMINAR PRODUCTO
+function eliminar(id){
+fetch(url+"?id="+id,{
+method:"DELETE"
+}).then(()=>cargar());
+}
+
+// 🔥 LIMPIAR INPUTS
+function limpiar(){
+document.getElementById("nombre").value="";
+document.getElementById("precio").value="";
+document.getElementById("stock").value="";
+}
+
+// 🔥 CARGA AUTOMÁTICA
+window.onload = cargar;
+
+</script>
+
+</body>
+</html>

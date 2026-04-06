@@ -1,0 +1,144 @@
+/* 🔥 RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* 🔥 BODY */
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* 🔥 CARD PRINCIPAL */
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:600px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    animation:fadeIn 0.5s ease;
+}
+
+/* 🔥 TITULO */
+h2{
+    margin-bottom:20px;
+    color:#333;
+}
+
+/* 🔥 INPUTS */
+input{
+    width:30%;
+    padding:10px;
+    margin:8px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#667eea;
+    outline:none;
+    box-shadow:0 0 5px rgba(102,126,234,0.5);
+}
+
+/* 🔥 BOTONES */
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    margin:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+/* 🔥 BOTÓN PRINCIPAL */
+button:first-of-type{
+    background:#667eea;
+    color:white;
+}
+
+button:first-of-type:hover{
+    background:#5a67d8;
+}
+
+/* 🔥 BOTÓN CARGAR */
+button:nth-of-type(2){
+    background:#48bb78;
+    color:white;
+}
+
+button:nth-of-type(2):hover{
+    background:#38a169;
+}
+
+/* 🔥 LISTA */
+ul{
+    margin-top:20px;
+}
+
+/* 🔥 ITEM PRODUCTO */
+li{
+    background:#f7f7f7;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s;
+}
+
+li:hover{
+    transform:scale(1.02);
+    background:#eef2ff;
+}
+
+/* 🔥 BOTONES INTERNOS */
+li button{
+    margin-left:10px;
+}
+
+/* 🔥 BOTÓN EDITAR */
+li button:first-child{
+    background:#f59e0b;
+    color:white;
+}
+
+li button:first-child:hover{
+    background:#d97706;
+}
+
+/* 🔥 BOTÓN ELIMINAR */
+li button:last-child{
+    background:#ef4444;
+    color:white;
+}
+
+li button:last-child:hover{
+    background:#dc2626;
+}
+
+/* 🔥 TEXTO */
+li span{
+    font-size:16px;
+    color:#333;
+}
+
+/* 🔥 ANIMACIÓN */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
